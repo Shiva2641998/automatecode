@@ -1,0 +1,12 @@
+# Recreated by: python -m venv .venv && pip install -r requirements.txt
+.venv/
+
+# Recreated automatically when Python runs
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Optional: pip/setuptools build output (if you ever package this project)
+*.egg-info/
+dist/
+build/
