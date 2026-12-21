@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 from typing import Any, TypedDict
+from urllib.parse import urlparse
 
 from dotenv import load_dotenv
 
@@ -71,6 +72,12 @@ WEBSITE_PASSWORD: str = os.getenv("WEBSITE_PASSWORD", "")
 
 BROWSER_TYPE: str = os.getenv("BROWSER_TYPE", "chromium").lower()
 HEADLESS: bool = os.getenv("HEADLESS", "false").lower() in ("true", "1", "yes")
+# eKavach often presents cert/name mismatches; required for Playwright on some networks
+BROWSER_IGNORE_HTTPS_ERRORS: bool = os.getenv("BROWSER_IGNORE_HTTPS_ERRORS", "true").lower() in (
+    "true",
+    "1",
+    "yes",
+)
 TIMEOUT: int = int(os.getenv("TIMEOUT", "30000"))
 SUBMISSION_DELAY: float = float(os.getenv("SUBMISSION_DELAY", "2"))
 MAX_RETRIES: int = int(os.getenv("MAX_RETRIES", "2"))
@@ -101,6 +108,18 @@ NCD_START_TAB_DELAY: float = float(os.getenv("NCD_START_TAB_DELAY", "2"))
 NCD_STEP_MAX_RETRIES: int = int(os.getenv("NCD_STEP_MAX_RETRIES", "5"))
 # Seconds after final Save & Continue before closing the Member Detail tab
 NCD_POST_SUBMIT_CLOSE_DELAY: float = float(os.getenv("NCD_POST_SUBMIT_CLOSE_DELAY", "2"))
+
+
+def validate_ekavach_url_hosts() -> None:
+    """Ensure login and NCD URLs use the same eKavach host (cookies/session)."""
+    login_host = urlparse(WEBSITE_URL).netloc.lower()
+    ncd_host = urlparse(NCD_ENROLLMENT_URL).netloc.lower()
+    if login_host and ncd_host and login_host != ncd_host:
+        raise ValueError(
+            f"WEBSITE_URL uses {login_host} but NCD_ENROLLMENT_URL uses {ncd_host}. "
+            "Point both to the same portal (e.g. ekavach.upnrhm.gov.in)."
+        )
+
 
 NCD_SELECTORS: dict[str, str] = {
     "sidebar_ncd": "a:has-text('NCD')",

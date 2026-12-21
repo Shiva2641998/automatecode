@@ -8,6 +8,7 @@ import re
 from dataclasses import dataclass
 from typing import Any, Optional
 
+from playwright.async_api import Error as PlaywrightError
 from playwright.async_api import Page, TimeoutError as PlaywrightTimeoutError
 
 from config import (
@@ -16,7 +17,10 @@ from config import (
     NCD_SELECTORS,
     NCD_SKIP_LOGIN,
     TIMEOUT,
+    WEBSITE_PASSWORD,
     WEBSITE_URL,
+    WEBSITE_USERNAME,
+    validate_ekavach_url_hosts,
 )
 from form_filler import perform_login, wait_for_session_state
 from ncd_steps import NCD_MEMBER_DETAIL_STEPS
@@ -57,9 +61,20 @@ async def is_login_page_visible(page: Page) -> bool:
 
 async def ensure_logged_in(page: Page, manual_login: bool = False) -> None:
     """Detect session state, log in if needed, or continue when already logged in."""
+    validate_ekavach_url_hosts()
     logger.info("Opening eKavach and checking login status...")
     print("Checking login status...")
-    await page.goto(WEBSITE_URL, wait_until="domcontentloaded")
+    try:
+        await page.goto(WEBSITE_URL, wait_until="domcontentloaded")
+    except PlaywrightError as exc:
+        if "ERR_CERT" in str(exc):
+            raise ValueError(
+                "Could not open eKavach (SSL certificate error). "
+                "Set BROWSER_IGNORE_HTTPS_ERRORS=true in .env (then restart), "
+                "or change WEBSITE_URL to the URL that works in Chrome "
+                "(e.g. ekavach.nhm.up.gov.in — use the same host for NCD_ENROLLMENT_URL)."
+            ) from exc
+        raise
 
     try:
         session_state = await wait_for_session_state(page)
@@ -89,11 +104,22 @@ async def ensure_logged_in(page: Page, manual_login: bool = False) -> None:
     if NCD_SKIP_LOGIN:
         raise ValueError("Login required but NCD_SKIP_LOGIN=true")
 
+    if not WEBSITE_USERNAME or not WEBSITE_PASSWORD:
+        raise ValueError(
+            "eKavach login not configured. Edit .env in this folder and set:\n"
+            "  WEBSITE_USERNAME=your_ekavach_username\n"
+            "  WEBSITE_PASSWORD=your_ekavach_password\n"
+            "(setup copies .env.example → .env with empty values — you must fill them in)"
+        )
+
     await perform_login(page)
 
     session_state = await wait_for_session_state(page)
     if session_state != "authenticated":
-        raise ValueError("Login failed — still on login page after submit")
+        raise ValueError(
+            "Login failed — still on login page. "
+            "Check credentials in .env or run: python run_ncd.py --headed --manual-login"
+        )
 
     print("Login successful.")
 

@@ -7,7 +7,7 @@ from typing import Optional
 
 from playwright.async_api import Browser, BrowserContext, Page, Playwright, async_playwright
 
-from config import BROWSER_TYPE, HEADLESS, TIMEOUT, WEBSITE_URL
+from config import BROWSER_IGNORE_HTTPS_ERRORS, BROWSER_TYPE, HEADLESS, TIMEOUT, WEBSITE_URL
 
 logger = logging.getLogger("form_automation")
 
@@ -42,7 +42,9 @@ class BrowserManager:
         self._playwright = await async_playwright().start()
         launcher = self._get_browser_launcher()
         self._browser = await launcher.launch(headless=self._headless)
-        self._context = await self._browser.new_context()
+        self._context = await self._browser.new_context(
+            ignore_https_errors=BROWSER_IGNORE_HTTPS_ERRORS,
+        )
         self._context.set_default_timeout(self._timeout)
         self.page = await self._context.new_page()
 

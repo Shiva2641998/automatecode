@@ -244,19 +244,127 @@ async def _fill_angular_input(page: Page, selector: str, value: str) -> None:
     await locator.click()
     await locator.fill("")
     await locator.press_sequentially(value, delay=30)
+    await locator.dispatch_event("input")
     await locator.dispatch_event("change")
     await locator.dispatch_event("blur")
+
+
+_SYNC_EKAVACH_LOGIN_JS = """
+({ username, password }) => {
+    const u = document.querySelector('#username');
+    const p = document.querySelector('#password');
+    if (!u || !p || !window.angular) return { ok: false, error: 'login fields or angular missing' };
+
+    let scope = angular.element(u).scope();
+    while (scope && !scope.login) scope = scope.$parent;
+    if (!scope?.login?.user) return { ok: false, error: 'login scope not found' };
+
+    const apply = () => {
+        scope.login.user.username = username;
+        scope.login.user.password = password;
+        scope.login.user.hasAuthError = false;
+
+        const uCtrl = angular.element(u).controller('ngModel');
+        const pCtrl = angular.element(p).controller('ngModel');
+        if (uCtrl) {
+            uCtrl.$setViewValue(username);
+            uCtrl.$setDirty();
+            uCtrl.$render();
+        }
+        if (pCtrl) {
+            pCtrl.$setViewValue(password);
+            pCtrl.$setDirty();
+            pCtrl.$render();
+        }
+        if (scope.login.loginForm) {
+            scope.login.loginForm.$setDirty();
+        }
+    };
+
+    if (scope.$root && !scope.$$phase) scope.$apply(apply);
+    else apply();
+
+    return {
+        ok: true,
+        user: String(scope.login.user.username || ''),
+        passLen: String(scope.login.user.password || '').length,
+    };
+}
+"""
+
+_WAIT_LOGIN_RESULT_JS = """
+() => {
+    const isVisible = (el) => {
+        if (!el) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        return el.offsetParent !== null || el.getClientRects().length > 0;
+    };
+
+    if (window.angular) {
+        const u = document.querySelector('#username');
+        if (u) {
+            let scope = angular.element(u).scope();
+            while (scope && !scope.login) scope = scope.$parent;
+            if (scope?.login?.user?.hasAuthError) {
+                const msg = String(scope.login.user.errorMessage || '').trim();
+                return 'error:' + (msg || 'Invalid username or password');
+            }
+        }
+    }
+
+    const err = document.querySelector('.login-form .alert-danger');
+    if (err && isVisible(err) && (err.textContent || '').trim()) {
+        return 'error:' + (err.textContent || '').trim();
+    }
+
+    if (!isVisible(document.querySelector('#username'))) return 'authenticated';
+    if (!isVisible(document.querySelector('[data-test="login-btn"]'))) return 'authenticated';
+
+    if (
+        isVisible(document.querySelector('.sidebar')) ||
+        isVisible(document.querySelector('.main-sidebar')) ||
+        isVisible(document.querySelector('.left-side')) ||
+        isVisible(document.querySelector('nav.navbar'))
+    ) {
+        return 'authenticated';
+    }
+
+    const hash = window.location.hash || '';
+    if (hash.length > 2 && !hash.toLowerCase().includes('login')) return 'authenticated';
+
+    return null;
+}
+"""
+
+
+async def _read_login_page_error(page: Page) -> str:
+    """Return server/UI auth error text from the login form, if any."""
+    try:
+        raw = await page.evaluate(_WAIT_LOGIN_RESULT_JS)
+        if isinstance(raw, str) and raw.startswith("error:"):
+            return raw[6:].strip()
+    except Exception:
+        pass
+    error_selector = LOGIN_SELECTORS.get("error", "")
+    if error_selector:
+        locator = page.locator(error_selector).first
+        if await locator.is_visible():
+            return (await locator.inner_text()).strip()
+    return ""
 
 
 async def perform_login(page: Page) -> None:
     """
     Log in using credentials from environment variables.
 
-    Skipped when WEBSITE_USERNAME is not set. Credentials are never logged.
+    Credentials are never logged.
     """
-    if not WEBSITE_USERNAME:
-        logger.debug("Login skipped — WEBSITE_USERNAME not configured")
-        return
+    if not WEBSITE_USERNAME or not WEBSITE_PASSWORD:
+        raise ValueError(
+            "WEBSITE_USERNAME and WEBSITE_PASSWORD are empty in .env. "
+            "Open .env in this project folder and add your eKavach login, then run again."
+        )
 
     username_selector = LOGIN_SELECTORS.get("username", "")
     password_selector = LOGIN_SELECTORS.get("password", "")
@@ -273,33 +381,42 @@ async def perform_login(page: Page) -> None:
     await _fill_angular_input(page, username_selector, WEBSITE_USERNAME)
     await _fill_angular_input(page, password_selector, WEBSITE_PASSWORD)
 
-    start_url = page.url
-    await page.locator(submit_selector).first.click()
+    sync = await page.evaluate(
+        _SYNC_EKAVACH_LOGIN_JS,
+        {"username": WEBSITE_USERNAME, "password": WEBSITE_PASSWORD},
+    )
+    if not sync.get("ok"):
+        logger.warning("Angular login sync: %s", sync.get("error"))
+
+    login_button = page.locator(submit_selector).first
+    await login_button.click()
 
     try:
-        await page.wait_for_function(
-            """(startUrl) => {
-                const error = document.querySelector('.login-form .alert-danger');
-                if (error && error.offsetParent !== null) return true;
-                if (window.location.href !== startUrl) return true;
-                const username = document.querySelector('#username');
-                return !username || username.offsetParent === null;
-            }""",
-            arg=start_url,
+        result = await page.wait_for_function(
+            _WAIT_LOGIN_RESULT_JS,
             timeout=TIMEOUT,
+            polling=300,
         )
+        outcome = str(await result.json_value() or "")
     except PlaywrightTimeoutError as exc:
-        raise PlaywrightTimeoutError("Login timed out waiting for dashboard or error message") from exc
+        raise ValueError(
+            "Login timed out — slow network or eKavach did not respond. "
+            "Try again or run with --manual-login"
+        ) from exc
 
-    error_selector = LOGIN_SELECTORS.get("error", "")
-    if error_selector:
-        error_locator = page.locator(error_selector).first
-        if await error_locator.is_visible():
-            error_text = (await error_locator.inner_text()).strip()
-            raise ValueError(error_text or "Login failed — invalid credentials")
+    if outcome.startswith("error:"):
+        raise ValueError(outcome[6:].strip() or "Login failed — invalid username or password")
 
-    if await username_field.is_visible():
-        raise ValueError("Login failed — still on login page after submit")
+    if outcome != "authenticated":
+        hint = await _read_login_page_error(page)
+        if hint:
+            raise ValueError(hint)
+        raise ValueError(
+            "Login failed — still on login page after submit. "
+            "Verify WEBSITE_USERNAME and WEBSITE_PASSWORD in .env for this portal "
+            f"({page.url.split('/')[2] if page.url else 'eKavach'}), "
+            "or run: python run_ncd.py --headed --manual-login"
+        )
 
     logger.info("Login completed")
 

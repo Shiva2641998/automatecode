@@ -1,4 +1,4 @@
-"""Health Infrastructure — Chosen + AngularJS (Sujuru) per tab."""
+"""Health Infrastructure — Chosen + AngularJS per tab (matches NCD_TOP_DROPDOWN_VALUE)."""
 
 from __future__ import annotations
 
@@ -13,7 +13,6 @@ from config import NCD_SELECTORS, NCD_TOP_DROPDOWN_VALUE
 logger = logging.getLogger("form_automation")
 
 SELECTOR = NCD_SELECTORS["health_infrastructure_dropdown"]
-MATCH_RE = re.compile(r"sujuru", re.I)
 
 _TAB_SELECTORS: dict[str, str] = {
     "patient-history-main": (
@@ -54,6 +53,35 @@ _JS_FIND_EL = f"""
         : null;
 """
 
+_JS_TARGET_HELPERS = """
+    const targetNorm = String(targetName || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    const normName = (s) => String(s || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    const nameMatches = (name) => {
+        const n = normName(name);
+        if (!targetNorm || !n) return false;
+        if (n === targetNorm) return true;
+        return n.includes(targetNorm) || targetNorm.includes(n);
+    };
+    const pickFromList = (list) => {
+        if (!Array.isArray(list) || !targetNorm) return null;
+        const exact = list.find((i) => normName(i.name) === targetNorm);
+        if (exact) return exact;
+        return list.find((i) => nameMatches(i.name)) || null;
+    };
+    const pickOptionIndex = (selectEl) => {
+        const opts = Array.from(selectEl?.options || []);
+        let idx = opts.findIndex((o) => normName(o.textContent) === targetNorm);
+        if (idx >= 0) return idx;
+        return opts.findIndex((o) => nameMatches(o.textContent));
+    };
+    const shownMatchesTarget = (shown) => {
+        const s = normName(shown);
+        if (!targetNorm || !s) return false;
+        if (s === targetNorm) return true;
+        return nameMatches(shown);
+    };
+"""
+
 _JS_GET_LIST = """
     let list = [];
     if (el && window.angular) {
@@ -86,22 +114,24 @@ _JS_GET_SHOWN = """
     };
 """
 
-_READ_SUJURU_JS = (
+_READ_INFRA_JS = (
     """
-({ tabId }) => {
+({ tabId, targetName }) => {
 """
     + _JS_FIND_EL
+    + _JS_TARGET_HELPERS
     + """
     if (!el) return { label: '', ready: false, id: null };
 """
     + _JS_GET_LIST
     + """
-    const inst = list.find(i => /sujuru/i.test(String(i.name || '')));
+    const inst = pickFromList(list);
     if (inst) {
         return { label: String(inst.name).trim(), ready: true, id: inst.id };
     }
-    const opt = Array.from(el.options).find(o => /sujuru/i.test(o.textContent || ''));
-    if (opt) {
+    const optIdx = pickOptionIndex(el);
+    if (optIdx >= 0) {
+        const opt = el.options[optIdx];
         const raw = String(opt.value || '');
         const num = raw.includes(':') ? raw.split(':').pop() : raw;
         const id = /^\\d+$/.test(num) ? parseInt(num, 10) : num;
@@ -112,25 +142,32 @@ _READ_SUJURU_JS = (
 """
 )
 
-_SELECT_SUJURU_JS = (
+_SELECT_INFRA_JS = (
     """
-({ tabId }) => {
+({ tabId, targetName }) => {
 """
     + _JS_FIND_EL
+    + _JS_TARGET_HELPERS
     + _JS_GET_SHOWN
     + """
     if (!el) return { ok: false, error: 'select not found', step: 'find' };
 
-    if (/sujuru/i.test(getShown())) {
+    if (shownMatchesTarget(getShown())) {
         return { ok: true, shown: getShown(), method: 'already-selected' };
     }
 """
     + _JS_GET_LIST
     + """
-    const inst = list.find(i => /sujuru/i.test(String(i.name || '')));
-    const optIdx = Array.from(el.options).findIndex(o => /sujuru/i.test((o.textContent || '').trim()));
+    const inst = pickFromList(list);
+    const optIdx = pickOptionIndex(el);
     if (!inst && optIdx < 0) {
-        return { ok: false, error: 'sujuru not in options', listCount: list.length, optionCount: el.options.length };
+        return {
+            ok: false,
+            error: 'target not in options',
+            target: targetName,
+            listCount: list.length,
+            optionCount: el.options.length,
+        };
     }
 
     const ngModelPath = el.getAttribute('ng-model') || '';
@@ -152,7 +189,7 @@ _SELECT_SUJURU_JS = (
             return optIdx;
         }
         for (let i = 0; i < el.options.length; i++) {
-            if (/sujuru/i.test((el.options[i].textContent || '').trim())) {
+            if (nameMatches(el.options[i].textContent)) {
                 el.selectedIndex = i;
                 return i;
             }
@@ -210,7 +247,7 @@ _SELECT_SUJURU_JS = (
         const items = Array.from(
             chosen.querySelectorAll('.chosen-results li.active-result, .chosen-drop li.active-result')
         );
-        const item = items.find(li => /sujuru/i.test((li.textContent || '').trim()));
+        const item = items.find((li) => nameMatches(li.textContent));
         if (!item) return false;
 
         if (typeof jQuery !== 'undefined') {
@@ -235,12 +272,12 @@ _SELECT_SUJURU_JS = (
 
     let shown = getShown();
     let method = 'angular+native';
-    if (!/sujuru/i.test(shown)) {
+    if (!shownMatchesTarget(shown)) {
         clickChosenResult();
         shown = getShown();
         method = 'chosen-li-click';
     }
-    if (!/sujuru/i.test(shown)) {
+    if (!shownMatchesTarget(shown)) {
         if (applyRoot?.$root && !applyRoot.$$phase) applyRoot.$apply(runAll);
         else runAll();
         clickChosenResult();
@@ -249,7 +286,7 @@ _SELECT_SUJURU_JS = (
     }
 
     return {
-        ok: /sujuru/i.test(shown),
+        ok: shownMatchesTarget(shown),
         shown,
         label: inst?.name || (optIdx >= 0 ? (el.options[optIdx].textContent || '').trim() : ''),
         id: inst?.id,
@@ -262,7 +299,7 @@ _SELECT_SUJURU_JS = (
 
 _READ_SHOWN_JS = (
     """
-({ tabId }) => {
+({ tabId, targetName }) => {
 """
     + _JS_FIND_EL
     + _JS_GET_SHOWN
@@ -274,7 +311,7 @@ _READ_SHOWN_JS = (
 
 _OPEN_CHOSEN_DROP_JS = (
     """
-({ tabId }) => {
+({ tabId, targetName }) => {
 """
     + _JS_FIND_EL
     + """
@@ -291,20 +328,49 @@ _OPEN_CHOSEN_DROP_JS = (
 )
 
 
-def _selection_ok(text: str) -> bool:
-    return bool(text) and MATCH_RE.search(text) is not None
+def _normalize_label(text: str) -> str:
+    return re.sub(r"\s+", " ", (text or "").strip().lower())
 
 
-def _normalize_shown_label(text: str) -> str:
+def _resolve_target(value: str | None) -> str:
+    target = (value or NCD_TOP_DROPDOWN_VALUE or "").strip()
+    if not target:
+        raise ValueError(
+            "NCD_TOP_DROPDOWN_VALUE is empty in .env — set the Health Infrastructure name to select"
+        )
+    return target
+
+
+def _selection_ok(shown: str, target: str) -> bool:
+    shown_norm = _normalize_label(shown)
+    target_norm = _normalize_label(target)
+    if not shown_norm or not target_norm:
+        return False
+    if shown_norm == target_norm:
+        return True
+    return target_norm in shown_norm or shown_norm in target_norm
+
+
+def _match_regex(target: str) -> re.Pattern[str]:
+    parts = re.split(r"\s+", target.strip())
+    pattern = ".*".join(re.escape(part) for part in parts if part)
+    return re.compile(pattern, re.I)
+
+
+def _normalize_shown_label(text: str, target: str) -> str:
     shown = (text or "").strip()
     if not shown:
         return shown
-    if MATCH_RE.search(shown):
+    if _selection_ok(shown, target):
         return shown
     match = re.search(r'"name"\s*:\s*"([^"]+)"', shown)
-    if match and MATCH_RE.search(match.group(1)):
+    if match and _selection_ok(match.group(1), target):
         return match.group(1).strip()
     return shown
+
+
+def _js_args(tab_id: str, target: str) -> dict[str, str]:
+    return {"tabId": tab_id, "targetName": target}
 
 
 async def _get_panel(page: Page, tab_id: str | None):
@@ -315,13 +381,15 @@ async def _get_panel(page: Page, tab_id: str | None):
     return page.locator(NCD_SELECTORS["active_tab_panel"]).first
 
 
-async def _read_chosen_shown(page: Page, tab_id: str) -> str:
-    shown = str(await page.evaluate(_READ_SHOWN_JS, {"tabId": tab_id}) or "")
-    return _normalize_shown_label(shown)
+async def _read_chosen_shown(page: Page, tab_id: str, target: str) -> str:
+    shown = str(await page.evaluate(_READ_SHOWN_JS, _js_args(tab_id, target)) or "")
+    return _normalize_shown_label(shown, target)
 
 
-async def _playwright_click_chosen_li(page: Page, panel, tab_id: str) -> bool:
-    """Click Sujuru in this tab's Chosen list (works even when container width is 0)."""
+async def _playwright_click_chosen_li(
+    page: Page, panel, tab_id: str, target: str
+) -> bool:
+    """Click the Chosen option that matches NCD_TOP_DROPDOWN_VALUE."""
     specific = _TAB_SELECTORS.get(tab_id or "", SELECTOR)
     chosen = panel.locator(f"{specific} + div.chosen-container").first
     if not await chosen.count():
@@ -330,27 +398,30 @@ async def _playwright_click_chosen_li(page: Page, panel, tab_id: str) -> bool:
         return False
 
     try:
-        await page.evaluate(_OPEN_CHOSEN_DROP_JS, {"tabId": tab_id})
+        await page.evaluate(_OPEN_CHOSEN_DROP_JS, _js_args(tab_id, target))
         await asyncio.sleep(0.25)
-        option = chosen.locator("ul.chosen-results li.active-result").filter(has_text=MATCH_RE).first
+        option = chosen.locator("ul.chosen-results li.active-result").filter(
+            has_text=_match_regex(target)
+        ).first
         if not await option.count():
             return False
         await option.click(force=True, timeout=5000)
         await asyncio.sleep(0.3)
-        return _selection_ok(await _read_chosen_shown(page, tab_id))
+        return _selection_ok(await _read_chosen_shown(page, tab_id, target), target)
     except Exception as exc:
         logger.debug("Playwright chosen li click failed (%s): %s", tab_id, exc)
         return False
 
 
-async def _select_sujuru_with_retries(page: Page, tab_id: str) -> str:
+async def _select_infra_with_retries(page: Page, tab_id: str, target: str) -> str:
     shown = ""
+    args = _js_args(tab_id, target)
     for attempt in range(6):
-        result = await page.evaluate(_SELECT_SUJURU_JS, {"tabId": tab_id})
-        shown = _normalize_shown_label(str(result.get("shown") or ""))
-        if result.get("ok") and _selection_ok(shown):
+        result = await page.evaluate(_SELECT_INFRA_JS, args)
+        shown = _normalize_shown_label(str(result.get("shown") or ""), target)
+        if result.get("ok") and _selection_ok(shown, target):
             logger.debug(
-                "Sujuru selected on %s via %s (attempt %d)",
+                "Health Infrastructure selected on %s via %s (attempt %d)",
                 tab_id,
                 result.get("method"),
                 attempt + 1,
@@ -358,7 +429,7 @@ async def _select_sujuru_with_retries(page: Page, tab_id: str) -> str:
             return shown
 
         logger.debug(
-            "Sujuru JS attempt %d (%s): ok=%s shown=%r method=%s err=%s",
+            "Health infra JS attempt %d (%s): ok=%s shown=%r method=%s err=%s",
             attempt + 1,
             tab_id,
             result.get("ok"),
@@ -368,15 +439,14 @@ async def _select_sujuru_with_retries(page: Page, tab_id: str) -> str:
         )
 
         panel = await _get_panel(page, tab_id)
-        if await _playwright_click_chosen_li(page, panel, tab_id):
-            shown = await _read_chosen_shown(page, tab_id)
-            if _selection_ok(shown):
+        if await _playwright_click_chosen_li(page, panel, tab_id, target):
+            shown = await _read_chosen_shown(page, tab_id, target)
+            if _selection_ok(shown, target):
                 return shown
 
         await asyncio.sleep(0.5)
 
-    shown = await _read_chosen_shown(page, tab_id)
-    return shown
+    return await _read_chosen_shown(page, tab_id, target)
 
 
 async def select_health_infrastructure(
@@ -384,10 +454,11 @@ async def select_health_infrastructure(
     value: str | None = None,
     tab_id: str | None = None,
 ) -> None:
-    """Select Health Infrastructure (Sujuru) on the given tab."""
-    target_hint = value or NCD_TOP_DROPDOWN_VALUE
+    """Select Health Infrastructure matching NCD_TOP_DROPDOWN_VALUE on the given tab."""
+    target = _resolve_target(value)
     scope = tab_id or ""
     panel = await _get_panel(page, scope)
+    js_args = _js_args(scope, target)
 
     specific_selector = _TAB_SELECTORS.get(scope, SELECTOR)
     select = panel.locator(specific_selector).first
@@ -405,12 +476,12 @@ async def select_health_infrastructure(
 
     await asyncio.sleep(0.5)
 
-    print(f"  Selecting Health Infrastructure: {target_hint}")
+    print(f"  Selecting Health Infrastructure: {target}")
 
     option_label = ""
     for _ in range(60):
         try:
-            data = await page.evaluate(_READ_SUJURU_JS, {"tabId": scope})
+            data = await page.evaluate(_READ_INFRA_JS, js_args)
         except Exception as exc:
             logger.warning("Health Infrastructure read failed: %s", exc)
             data = {}
@@ -420,19 +491,23 @@ async def select_health_infrastructure(
         await asyncio.sleep(0.5)
 
     if not option_label:
-        print("  Error: Sujuru option not loaded yet")
+        print(f"  Error: '{target}' not in dropdown options yet (check NCD_TOP_DROPDOWN_VALUE)")
         return
 
     print(f"  Picking: {option_label}")
 
-    shown = await _select_sujuru_with_retries(page, scope)
+    shown = await _select_infra_with_retries(page, scope, target)
 
     await asyncio.sleep(0.2)
-    if _selection_ok(shown):
+    shown = _normalize_shown_label(shown, target)
+    if _selection_ok(shown, target):
         print(f"  Health Infrastructure selected: {shown}")
         logger.info("Health Infrastructure selected: %s (tab=%s)", shown, scope or "active")
     else:
-        print(f"  Error: still shows '{shown or '--Select--'}' — select Sujuru manually")
+        print(
+            f"  Error: still shows '{shown or '--Select--'}' — "
+            f"select '{target}' manually or update NCD_TOP_DROPDOWN_VALUE in .env"
+        )
 
 
 select_hospital_dropdown = select_health_infrastructure

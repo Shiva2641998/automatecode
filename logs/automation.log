@@ -4457,3 +4457,403 @@ ValueError: Tab 'Personal History' is disabled — complete earlier steps first
 2026-09-01 13:13:03 - WARNING - Error closing browser: Browser.close: Event loop is closed
 2026-09-01 13:13:03 - WARNING - Error stopping Playwright: Event loop is closed
 2026-09-01 13:13:03 - INFO - Browser closed
+2026-12-10 21:05:14 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:05:14 - INFO - Headless: False
+2026-12-10 21:05:21 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:05:21 - INFO - Opening eKavach and checking login status...
+2026-12-10 21:06:16 - INFO - Login required
+2026-12-10 21:06:16 - INFO - Performing login
+2026-12-10 21:06:17 - DEBUG - Closing browser resources
+2026-12-10 21:06:18 - INFO - Browser closed
+2026-12-10 21:06:18 - ERROR - Login failed — still on login page after submit. Check WEBSITE_USERNAME and WEBSITE_PASSWORD in .env
+2026-12-10 21:06:26 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:06:26 - INFO - Headless: False
+2026-12-10 21:06:31 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:06:31 - INFO - Opening eKavach and checking login status...
+2026-12-10 21:07:11 - INFO - Login required
+2026-12-10 21:07:11 - INFO - Performing login
+2026-12-10 21:07:12 - DEBUG - Closing browser resources
+2026-12-10 21:07:13 - INFO - Browser closed
+2026-12-10 21:07:13 - ERROR - Login failed — still on login page after submit. Check WEBSITE_USERNAME and WEBSITE_PASSWORD in .env
+2026-12-10 21:09:18 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:09:18 - INFO - Headless: False
+2026-12-10 21:09:23 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:09:23 - INFO - Opening eKavach and checking login status...
+2026-12-10 21:09:24 - DEBUG - Closing browser resources
+2026-12-10 21:09:25 - INFO - Browser closed
+2026-12-10 21:09:25 - ERROR - Unexpected error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://ekavach.upnrhm.gov.in/imtecho-ui/
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\main.py", line 231, in main
+    return asyncio.run(
+           ~~~~~~~~~~~^
+        run_ncd_session(
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 505, in run_ncd_session
+    await ensure_logged_in(page, manual_login=manual_login)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 66, in ensure_logged_in
+    await page.goto(WEBSITE_URL, wait_until="domcontentloaded")
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://ekavach.upnrhm.gov.in/imtecho-ui/
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+
+2026-12-10 21:09:30 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:09:30 - INFO - Headless: False
+2026-12-10 21:09:35 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:09:35 - INFO - Opening eKavach and checking login status...
+2026-12-10 21:09:35 - DEBUG - Closing browser resources
+2026-12-10 21:09:37 - INFO - Browser closed
+2026-12-10 21:09:37 - ERROR - Unexpected error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://ekavach.upnrhm.gov.in/imtecho-ui/
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\main.py", line 231, in main
+    return asyncio.run(
+           ~~~~~~~~~~~^
+        run_ncd_session(
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 505, in run_ncd_session
+    await ensure_logged_in(page, manual_login=manual_login)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 66, in ensure_logged_in
+    await page.goto(WEBSITE_URL, wait_until="domcontentloaded")
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_CERT_COMMON_NAME_INVALID at https://ekavach.upnrhm.gov.in/imtecho-ui/
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+
+2026-12-10 21:10:30 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:10:30 - INFO - Headless: False
+2026-12-10 21:10:35 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:10:35 - INFO - Opening eKavach and checking login status...
+2026-12-10 21:11:18 - DEBUG - Closing browser resources
+2026-12-10 21:11:19 - INFO - Browser closed
+2026-12-10 21:11:19 - ERROR - Unexpected error: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\main.py", line 231, in main
+    return asyncio.run(
+           ~~~~~~~~~~~^
+        run_ncd_session(
+        ^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        )
+        ^
+    )
+    ^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 205, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 128, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "C:\Users\Shivam Kumar\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 516, in run_ncd_session
+    await ensure_logged_in(page, manual_login=manual_login)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_enrollment.py", line 68, in ensure_logged_in
+    await page.goto(WEBSITE_URL, wait_until="domcontentloaded")
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\async_api\_generated.py", line 9869, in goto
+    await self._impl_obj.goto(
+    ...<4 lines>...
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_page.py", line 560, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_frame.py", line 156, in goto
+    await self._channel.send(
+        "goto", self._navigation_timeout, locals_to_params(locals())
+    )
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 76, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    )
+    ^
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\.venv\Lib\site-packages\playwright\_impl\_connection.py", line 632, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.TargetClosedError: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://ekavach.upnrhm.gov.in/imtecho-ui/", waiting until "domcontentloaded"
+
+2026-12-10 21:11:23 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-10 21:11:23 - INFO - Headless: False
+2026-12-10 21:11:28 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-10 21:11:28 - DEBUG - Closing browser resources
+2026-12-10 21:11:29 - INFO - Browser closed
+2026-12-10 21:11:29 - ERROR - WEBSITE_URL uses ekavach.nhm.up.gov.in but NCD_ENROLLMENT_URL uses ekavach.upnrhm.gov.in. Point both to the same portal (e.g. ekavach.upnrhm.gov.in).
+2026-12-21 13:58:03 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-21 13:58:03 - INFO - Headless: False
+2026-12-21 13:58:06 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-21 13:58:06 - DEBUG - Closing browser resources
+2026-12-21 13:58:07 - INFO - Browser closed
+2026-12-21 13:58:07 - ERROR - WEBSITE_URL uses ekavach.nhm.up.gov.in but NCD_ENROLLMENT_URL uses ekavach.upnrhm.gov.in. Point both to the same portal (e.g. ekavach.upnrhm.gov.in).
+2026-12-21 14:00:41 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-21 14:00:41 - INFO - Headless: False
+2026-12-21 14:00:43 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-21 14:00:43 - INFO - Opening eKavach and checking login status...
+2026-12-21 14:00:47 - INFO - Login required
+2026-12-21 14:00:47 - INFO - Performing login
+2026-12-21 14:00:49 - DEBUG - Closing browser resources
+2026-12-21 14:00:49 - INFO - Browser closed
+2026-12-21 14:00:49 - ERROR - Login failed — still on login page after submit. Check WEBSITE_USERNAME and WEBSITE_PASSWORD in .env
+2026-12-21 14:03:23 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-21 14:03:23 - INFO - Headless: False
+2026-12-21 14:03:24 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-21 14:03:24 - INFO - Opening eKavach and checking login status...
+2026-12-21 14:03:28 - INFO - Login required
+2026-12-21 14:03:28 - INFO - Performing login
+2026-12-21 14:03:35 - INFO - Login completed
+2026-12-21 14:03:35 - INFO - Navigating to NCD Enrollment
+2026-12-21 14:03:36 - INFO - NCD Enrollment member list loaded
+2026-12-21 14:03:36 - INFO - Waiting for operator to open NCD Member Detail from UI
+2026-12-21 14:03:54 - INFO - Member Detail detected: https://ekavach.nhm.up.gov.in/imtecho-ui/techo/ncdmember/135329644?selectedTab=true&screenCode=CHO_SCREENING
+2026-12-21 14:04:00 - INFO - NCD Member Detail screen loaded
+2026-12-21 14:04:02 - INFO - Start tab auto-detected — tab=patient-history-main text='Personal History' submitted={'patient-history-main': False, 'hypertension-main': False, 'diabetes-main': False, 'oral-main': False, 'breast-main': False, 'cervical-main': False, 'copd-main': False}
+2026-12-21 14:04:03 - INFO - Activated tab: Personal History
+2026-12-21 14:04:36 - INFO - Selected 9 'No' option(s) on tab 'patient-history-main'
+2026-12-21 14:04:36 - INFO - Filled height/weight for female: height=152 cm, weight=51 kg
+2026-12-21 14:04:36 - INFO - Step 'Personal History': waiting 3.0s before Save & Continue
+2026-12-21 14:04:39 - INFO - Step 'Personal History': clicking Save & Continue
+2026-12-21 14:04:41 - WARNING - Step 'Personal History' attempt 1 — save not verified
+2026-12-21 14:04:42 - INFO - Activated tab: Personal History
+2026-12-21 14:04:44 - INFO - Activated tab: Personal History
+2026-12-21 14:05:16 - INFO - Selected 0 'No' option(s) on tab 'patient-history-main'
+2026-12-21 14:05:17 - INFO - Filled height/weight for female: height=149 cm, weight=48 kg
+2026-12-21 14:05:17 - INFO - Step 'Personal History': waiting 3.0s before Save & Continue
+2026-12-21 14:05:20 - INFO - Step 'Personal History': clicking Save & Continue
+2026-12-21 14:05:22 - WARNING - Step 'Personal History' attempt 2 — save not verified
+2026-12-21 14:05:23 - INFO - Activated tab: Personal History
+2026-12-21 14:05:25 - INFO - Activated tab: Personal History
+2026-12-21 14:05:57 - INFO - Selected 0 'No' option(s) on tab 'patient-history-main'
+2026-12-21 14:05:57 - INFO - Filled height/weight for female: height=148 cm, weight=51 kg
+2026-12-21 14:05:57 - INFO - Step 'Personal History': waiting 3.0s before Save & Continue
+2026-12-21 14:06:00 - INFO - Step 'Personal History': clicking Save & Continue
+2026-12-21 14:06:03 - INFO - Activated tab: Hypertension
+2026-12-21 14:06:36 - INFO - Filled Systolic BP: 130
+2026-12-21 14:06:36 - INFO - Filled Diastolic BP: 71
+2026-12-21 14:06:37 - INFO - Filled Heart rate: 80
+2026-12-21 14:06:37 - INFO - Step 'Hypertension': waiting 3.0s before Save & Continue
+2026-12-21 14:06:40 - INFO - Step 'Hypertension': clicking Save & Continue
+2026-12-21 14:07:02 - DEBUG - Confirm Action modal not shown
+2026-12-21 14:07:03 - WARNING - Step 'Hypertension' attempt 1 — save not verified
+2026-12-21 14:07:06 - INFO - Activated tab: Hypertension
+2026-12-21 14:07:10 - INFO - Activated tab: Hypertension
+2026-12-21 14:07:43 - INFO - Filled Systolic BP: 106
+2026-12-21 14:07:43 - INFO - Filled Diastolic BP: 85
+2026-12-21 14:07:43 - INFO - Filled Heart rate: 90
+2026-12-21 14:07:43 - INFO - Step 'Hypertension': waiting 3.0s before Save & Continue
+2026-12-21 14:07:46 - INFO - Step 'Hypertension': clicking Save & Continue
+2026-12-21 14:08:08 - DEBUG - Confirm Action modal not shown
+2026-12-21 14:08:09 - WARNING - Step 'Hypertension' attempt 2 — save not verified
+2026-12-21 14:08:11 - INFO - Activated tab: Hypertension
+2026-12-21 14:08:13 - INFO - Activated tab: Hypertension
+2026-12-21 14:08:45 - INFO - Filled Systolic BP: 122
+2026-12-21 14:08:45 - INFO - Filled Diastolic BP: 72
+2026-12-21 14:08:46 - INFO - Filled Heart rate: 88
+2026-12-21 14:08:46 - INFO - Step 'Hypertension': waiting 3.0s before Save & Continue
+2026-12-21 14:08:49 - INFO - Step 'Hypertension': clicking Save & Continue
+2026-12-21 14:08:52 - INFO - Closed tab after enrollment: https://ekavach.nhm.up.gov.in/imtecho-ui/techo/ncdmember/135329644?selectedTab=true&screenCode=CHO_SCREENING
+2026-12-21 14:08:52 - DEBUG - Closing browser resources
+2026-12-21 14:08:52 - WARNING - Error closing browser context: BrowserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Users\Shivam Kumar\AppData\Local\ms-playwright\chromium-1234\chrome-win64\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --user-data-dir=C:\Users\SHIVAM~1\AppData\Local\Temp\playwright_chromiumdev_profile-7aaCe2 --remote-debugging-pipe --no-startup-window
+<launched> pid=1308
+[pid=1308][err] [1308:20168:1221/140331.215:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[pid=1308][err] [1308:20168:1221/140331.224:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[pid=1308][err] [1308:20168:1221/140331.259:ERROR:google_apis\gcm\engine\mcs_client.cc:702]   Error code: 401  Error message: Authentication Failed: wrong_secret
+[pid=1308][err] [1308:20168:1221/140331.259:ERROR:google_apis\gcm\engine\mcs_client.cc:704] Failed to log in to GCM, resetting connection.
+[pid=1308][err] [1308:20168:1221/140331.314:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: PHONE_REGISTRATION_ERROR
+[pid=1308][err] [1308:20168:1221/140352.991:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=1308][err] [1308:20168:1221/140438.502:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=1308][err] [1308:20168:1221/140619.389:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=1308] <gracefully close start>
+2026-12-21 14:08:52 - WARNING - Interrupted by user
+2026-12-21 14:10:56 - INFO - Starting unified NCD session (login check + user loop)
+2026-12-21 14:10:56 - INFO - Headless: False
+2026-12-21 14:10:58 - INFO - Browser started (chromium, headless=False, timeout=60000ms)
+2026-12-21 14:10:58 - INFO - Opening eKavach and checking login status...
+2026-12-21 14:11:03 - INFO - Login required
+2026-12-21 14:11:03 - INFO - Performing login
+2026-12-21 14:11:14 - INFO - Login completed
+2026-12-21 14:11:14 - INFO - Navigating to NCD Enrollment
+2026-12-21 14:11:29 - INFO - NCD Enrollment member list loaded
+2026-12-21 14:11:29 - INFO - Waiting for operator to open NCD Member Detail from UI
+2026-12-21 14:11:54 - INFO - Member Detail detected: https://ekavach.nhm.up.gov.in/imtecho-ui/techo/ncdmember/135329644?selectedTab=true&screenCode=CHO_SCREENING
+2026-12-21 14:12:00 - INFO - NCD Member Detail screen loaded
+2026-12-21 14:12:02 - INFO - Start tab auto-detected — tab=hypertension-main text='Hypertension' submitted={'patient-history-main': True, 'hypertension-main': False, 'diabetes-main': False, 'oral-main': False, 'breast-main': False, 'cervical-main': False, 'copd-main': False}
+2026-12-21 14:12:02 - ERROR - Step 'Personal History' attempt 1 failed
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 481, in run_step_with_retries
+    await run_step(page, step, form_data)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 517, in run_step
+    await activate_step_tab(page, tab_text, tab_id=tab_id)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 62, in activate_step_tab
+    raise ValueError(f"Tab '{tab_text}' is disabled — complete earlier steps first")
+ValueError: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:02 - WARNING - Could not re-activate tab patient-history-main: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:03 - ERROR - Step 'Personal History' attempt 2 failed
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 481, in run_step_with_retries
+    await run_step(page, step, form_data)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 517, in run_step
+    await activate_step_tab(page, tab_text, tab_id=tab_id)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 62, in activate_step_tab
+    raise ValueError(f"Tab '{tab_text}' is disabled — complete earlier steps first")
+ValueError: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:03 - WARNING - Could not re-activate tab patient-history-main: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:04 - ERROR - Step 'Personal History' attempt 3 failed
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 481, in run_step_with_retries
+    await run_step(page, step, form_data)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 517, in run_step
+    await activate_step_tab(page, tab_text, tab_id=tab_id)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 62, in activate_step_tab
+    raise ValueError(f"Tab '{tab_text}' is disabled — complete earlier steps first")
+ValueError: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:05 - WARNING - Could not re-activate tab patient-history-main: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:05 - ERROR - Step 'Personal History' attempt 4 failed
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 481, in run_step_with_retries
+    await run_step(page, step, form_data)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 517, in run_step
+    await activate_step_tab(page, tab_text, tab_id=tab_id)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 62, in activate_step_tab
+    raise ValueError(f"Tab '{tab_text}' is disabled — complete earlier steps first")
+ValueError: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:06 - WARNING - Could not re-activate tab patient-history-main: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:07 - ERROR - Step 'Personal History' attempt 5 failed
+Traceback (most recent call last):
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 481, in run_step_with_retries
+    await run_step(page, step, form_data)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 517, in run_step
+    await activate_step_tab(page, tab_text, tab_id=tab_id)
+  File "C:\Users\Shivam Kumar\Desktop\Code\automatecode\ncd_steps\runner.py", line 62, in activate_step_tab
+    raise ValueError(f"Tab '{tab_text}' is disabled — complete earlier steps first")
+ValueError: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:07 - ERROR - Step 'Personal History' failed after 5 attempts: Tab 'Personal History' is disabled — complete earlier steps first
+2026-12-21 14:12:07 - INFO - Activated tab: Hypertension
+2026-12-21 14:12:09 - DEBUG - Health Infrastructure selected on hypertension-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:09 - INFO - Health Infrastructure selected: Salempur (tab=hypertension-main)
+2026-12-21 14:12:10 - INFO - Filled Systolic BP: 116
+2026-12-21 14:12:10 - INFO - Filled Diastolic BP: 72
+2026-12-21 14:12:10 - INFO - Filled Heart rate: 84
+2026-12-21 14:12:10 - INFO - Step 'Hypertension': waiting 3.0s before Save & Continue
+2026-12-21 14:12:13 - INFO - Step 'Hypertension': clicking Save & Continue
+2026-12-21 14:12:14 - INFO - Confirm Action modal: clicking Yes
+2026-12-21 14:12:17 - INFO - Activated tab: Diabetes
+2026-12-21 14:12:19 - DEBUG - Health Infrastructure selected on diabetes-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:19 - INFO - Health Infrastructure selected: Salempur (tab=diabetes-main)
+2026-12-21 14:12:20 - INFO - Filled Random blood sugar: 81
+2026-12-21 14:12:20 - INFO - Step 'Diabetes': waiting 3.0s before Save & Continue
+2026-12-21 14:12:23 - INFO - Step 'Diabetes': clicking Save & Continue
+2026-12-21 14:12:26 - INFO - Activated tab: Oral
+2026-12-21 14:12:27 - DEBUG - Health Infrastructure selected on oral-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:27 - INFO - Health Infrastructure selected: Salempur (tab=oral-main)
+2026-12-21 14:12:28 - INFO - Oral: Any issues in mouth = No
+2026-12-21 14:12:28 - INFO - Step 'Oral': waiting 3.0s before Save & Continue
+2026-12-21 14:12:31 - INFO - Step 'Oral': clicking Save & Continue
+2026-12-21 14:12:34 - INFO - Activated tab: Breast
+2026-12-21 14:12:35 - DEBUG - Health Infrastructure selected on breast-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:35 - INFO - Health Infrastructure selected: Salempur (tab=breast-main)
+2026-12-21 14:12:37 - INFO - Breast: Change in shape/size of the breast — checked then unchecked
+2026-12-21 14:12:37 - INFO - Step 'Breast': waiting 3.0s before Save & Continue
+2026-12-21 14:12:40 - INFO - Step 'Breast': clicking Save & Continue
+2026-12-21 14:12:43 - INFO - Activated tab: Cervical
+2026-12-21 14:12:44 - DEBUG - Health Infrastructure selected on cervical-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:44 - INFO - Health Infrastructure selected: Salempur (tab=cervical-main)
+2026-12-21 14:12:44 - INFO - Selected 7 'No' option(s) on tab 'cervical-main'
+2026-12-21 14:12:45 - INFO - Step 'Cervical': waiting 3.0s before Save & Continue
+2026-12-21 14:12:48 - INFO - Step 'Cervical': clicking Save & Continue
+2026-12-21 14:12:50 - INFO - Activated tab: COPD
+2026-12-21 14:12:52 - DEBUG - Health Infrastructure selected on copd-main via chosen-li-click (attempt 1)
+2026-12-21 14:12:52 - INFO - Health Infrastructure selected: Salempur (tab=copd-main)
+2026-12-21 14:12:53 - INFO - COPD: Do you now have cough = No
+2026-12-21 14:13:02 - INFO - Closed COPD dyspnoea information modal
+2026-12-21 14:13:02 - INFO - COPD: Severity of Dyspnoea = Dyspnoea only with strenuous exercise
+2026-12-21 14:13:02 - INFO - Step 'COPD': waiting 3.0s before Save & Continue
+2026-12-21 14:13:05 - INFO - Step 'COPD': clicking Save & Continue
+2026-12-21 14:13:07 - INFO - Final step 'COPD': waited 2.0s after Save & Continue — closing tab next
+2026-12-21 14:13:07 - INFO - Left Member Detail after COPD save — enrollment complete
+2026-12-21 14:13:07 - INFO - NCD Enrollment list already visible
+2026-12-21 14:13:07 - INFO - Enrollment completed: Enrollment completed — COPD saved (Step 7)
+2026-12-21 14:13:07 - INFO - Waiting for operator to open NCD Member Detail from UI
+2026-12-21 14:13:43 - DEBUG - Closing browser resources
+2026-12-21 14:13:43 - WARNING - Error closing browser context: BrowserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> C:\Users\Shivam Kumar\AppData\Local\ms-playwright\chromium-1234\chrome-win64\chrome.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --no-sandbox --user-data-dir=C:\Users\SHIVAM~1\AppData\Local\Temp\playwright_chromiumdev_profile-aE0rZ4 --remote-debugging-pipe --no-startup-window
+<launched> pid=340
+[pid=340][err] [340:19756:1221/141107.682:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=340][err] [340:19756:1221/141134.467:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=340][err] [340:19756:1221/141227.855:ERROR:google_apis\gcm\engine\registration_request.cc:291] Registration response error message: DEPRECATED_ENDPOINT
+[pid=340] <gracefully close start>
+2026-12-21 14:13:43 - WARNING - Interrupted by user

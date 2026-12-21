@@ -45,8 +45,11 @@ echo ========================================
 echo  Setup complete
 echo ========================================
 echo.
-echo Next steps:
-echo   1. Edit .env with your eKavach username and password
-echo   2. Double-click start.bat   OR   run: python run_ncd.py --headed
+echo Next steps (REQUIRED before first run):
+echo   1. Open .env in Notepad
+echo   2. Set WEBSITE_USERNAME and WEBSITE_PASSWORD (eKavach login)
+echo   3. Save .env, then double-click start.bat
+echo.
+echo   Do NOT run start.bat until .env has your credentials.
 echo.
 pause
